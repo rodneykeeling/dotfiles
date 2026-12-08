@@ -23,7 +23,7 @@ require('lazy').setup({
   },
   { 'mhinz/vim-startify' },
   { 'neovim/nvim-lspconfig' },
-  { 'nvim-treesitter/nvim-treesitter', cmd = 'TSUpdate', branch = 'main', lazy = false },
+  { 'nvim-treesitter/nvim-treesitter', build = ':TSUpdate', branch = 'main', lazy = false },
   {
     'lukas-reineke/indent-blankline.nvim',
     config = function()
@@ -142,6 +142,11 @@ require('lazy').setup({
               color = { fg = '#da8548' },
               padding = 1,
             },
+            {
+              function() return require('compass').get_location() end,
+              cond = function() return require('compass').is_available() end,
+              padding = 0,
+            },
           },
           lualine_x = {
             {
@@ -180,4 +185,8 @@ require('lazy').setup({
   { 'nvim-lua/plenary.nvim' },
   { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make', branch = 'main' },
   { 'nvim-telescope/telescope.nvim' },
+  {
+    dir = '~/dev/random/compass',
+    config = function() require('compass').setup({ winbar = false }) end,
+  },
 })

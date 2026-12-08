@@ -634,6 +634,14 @@ chars = """
 """
 key = "NumpadEnter"
 
+[[keyboard.bindings]]
+key = "Q"
+mods = "Command"
+command = { program = "osascript", args = [
+  "-e", 'tell application "System Events" to display dialog "Quit Alacritty?" buttons {"Cancel", "Quit"} default button "Cancel"',
+  "-e", 'tell application "Alacritty" to quit',
+] }
+
 [mouse]
 hide_when_typing = false
 
@@ -646,7 +654,7 @@ history = 10000
 multiplier = 3
 
 [selection]
-save_to_clipboard = false
+save_to_clipboard = true
 semantic_escape_chars = ",│`|:\"' ()[]{}<>"
 
 [window]
